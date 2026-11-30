@@ -7,8 +7,6 @@ updates:
       day: monday
       time: "09:00"
       timezone: Asia/Shanghai
-    cooldown:
-      default-days: 3
     commit-message:
       prefix: ci
     groups:
