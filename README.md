@@ -78,7 +78,7 @@ The cask's `livecheck` reads <https://downloads.abnormalhq.com/desktop/latest.js
 
 ## Other platforms
 
-Windows installers (x64 and Arm64) are on <https://abnormalhq.com/download/>. See the [desktop client README](https://github.com/abnormalhq/mail/blob/main/desktop/README.md) for features, signing in, and building from source.
+The desktop app is made for the Mac only. On other computers, use [Abnormal Mail in the browser](https://webmail.abnormalhq.com/). See the [desktop client README](https://github.com/abnormalhq/mail/blob/main/desktop/README.md) for features, signing in, and building from source.
 
 ## Issues
 
