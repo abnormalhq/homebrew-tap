@@ -27,11 +27,14 @@ brew install --cask abnormal-mail
 
 ### First launch
 
-Abnormal Mail is not signed with an Apple Developer ID yet, so macOS blocks its first launch. Open System Settings > Privacy & Security and click "Open Anyway", or run:
+Check the `signed` field for the macOS disk image in your version's manifest (for example, [0.16.0](https://downloads.abnormalhq.com/desktop/0.16.0/latest.json)). A signed and notarized release opens normally. To check the installed app, run:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/Abnormal Mail.app"
+codesign --verify --deep --strict "/Applications/Abnormal Mail.app"
+spctl --assess --type execute --verbose "/Applications/Abnormal Mail.app"
 ```
+
+For an unsigned build, or if verification fails, check the release and its checksum before opening the app. See [Verifying a download](https://github.com/abnormalhq/mail/blob/main/docs/desktop-signing.md#verifying-a-download) for details.
 
 ## Update
 
@@ -52,6 +55,8 @@ brew uninstall --zap --cask abnormal-mail
 ```
 
 ## The `abnormal` command
+
+These commands become available with the [first CLI release](docs/maintaining.md#the-abnormal-formula-arrives-with-the-first-cli-release).
 
 ```bash
 brew install abnormalhq/tap/abnormal

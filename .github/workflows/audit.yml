@@ -39,6 +39,14 @@ jobs:
       - name: Audit
         run: brew audit --cask --strict --online --tap abnormalhq/tap
 
+      - name: Audit, install and test the CLI when present
+        run: |
+          if [ -f "$(brew --repo abnormalhq/tap)/Formula/abnormal.rb" ]; then
+            brew audit --formula --strict --online abnormalhq/tap/abnormal
+            brew install --formula abnormalhq/tap/abnormal
+            brew test abnormalhq/tap/abnormal
+          fi
+
       # The audit does not open the .dmg, so only an install shows that the `app`
       # stanza names the app that is really in it. It runs even when a check above
       # failed, so one run reports every problem.
