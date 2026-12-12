@@ -6,7 +6,7 @@ How the cask and the formula get here, and what checks them. Installing is in th
 
 [`Casks/abnormal-mail.rb`](../Casks/abnormal-mail.rb) is generated, not written by hand. Each desktop release in [abnormalhq/mail](https://github.com/abnormalhq/mail) uploads the `.dmg` to `downloads.abnormalhq.com`, then `desktop/packaging/release.py` rewrites the cask with the new version and SHA-256, and the release app proposes it here as a pull request (`main` only takes pull requests) with auto-merge, so it lands once its audit passes. Hand edits to the cask are overwritten by the next release, so change the template in `release.py` instead. 0.11.1 was brought in by hand, because that release still pushed straight to `main` and was refused.
 
-Every pull request and every push to `main`, release commits included, runs [`audit.yml`](../.github/workflows/audit.yml) on macOS: `brew style`, `brew audit --cask --strict --online`, and a real install followed by `brew uninstall --zap`.
+Every pull request and every push to `main`, release commits included, runs [`audit.yml`](../.github/workflows/audit.yml) on macOS. After `brew style` and `brew audit --cask --strict --online`, the job installs the app and compares its bundle version with the cask. It checks that the executable named in `Info.plist` supports both Apple Silicon and Intel, then verifies that `brew uninstall --zap` removes the app.
 
 The cask's `livecheck` reads <https://downloads.abnormalhq.com/desktop/latest.json>, so `brew livecheck abnormal-mail` reports the latest published version.
 
