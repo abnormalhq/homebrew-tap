@@ -55,6 +55,28 @@ jobs:
         if: ${{ !cancelled() }}
         run: brew install --cask abnormalhq/tap/abnormal-mail
 
+      - name: Check the installed bundle and both CPU architectures
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        shell: bash
+        run: |
+          contents="/Applications/Abnormal Mail.app/Contents"
+          plist="$contents/Info.plist"
+          expected=$(brew info --cask --json=v2 abnormalhq/tap/abnormal-mail | jq -er '.casks[0].version')
+          actual=$(plutil -extract CFBundleShortVersionString raw "$plist")
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error::Installed app version $actual differs from cask version $expected"
+            exit 1
+          fi
+          executable=$(plutil -extract CFBundleExecutable raw "$plist")
+          binary="$contents/MacOS/$executable"
+          if [[ ! -f "$binary" || ! -x "$binary" ]]; then
+            echo "::error::Missing executable at $binary"
+            exit 1
+          fi
+          lipo "$binary" -verify_arch arm64 x86_64
+
       - name: Uninstall
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: brew uninstall --zap --cask abnormalhq/tap/abnormal-mail
+        run: |
+          brew uninstall --zap --cask abnormalhq/tap/abnormal-mail
+          test ! -e "/Applications/Abnormal Mail.app"
