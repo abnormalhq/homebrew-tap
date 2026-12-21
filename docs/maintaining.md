@@ -25,7 +25,7 @@ curl -fsSLO "https://downloads.abnormalhq.com/cli/${version}/${archive}"
 shasum -a 256 "$archive"
 ```
 
-For revisions that include the formula, [the audit workflow](../.github/workflows/audit.yml) runs the following checks on macOS. The formula test verifies the installed version and checks that an unknown command exits with status 2.
+[The audit workflow](../.github/workflows/audit.yml) checks the CLI on macOS alongside the desktop app. The formula test verifies the installed version and checks that an unknown command exits with status 2.
 
 ```bash
 brew audit --formula --strict --online abnormalhq/tap/abnormal
