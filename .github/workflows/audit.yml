@@ -32,7 +32,7 @@ jobs:
     steps:
       # Installs Homebrew and checks this repository out as the abnormalhq/tap tap.
       - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@2026.12.07.1
+        uses: Homebrew/actions/setup-homebrew@2026.12.16.1
 
       - name: Style
         run: brew style abnormalhq/tap
